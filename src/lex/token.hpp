@@ -1,0 +1,75 @@
+#pragma once
+
+
+#include <string_view>
+
+/* 
+    This hpp defines all possible token types, 
+    including keywords, operators, and various literals.
+    It also defines the token structure itself, which encompasses the token type,
+    its content (the lexeme), and the line and column number 
+    of the token within the source code (which will be important later on).
+    
+    В этом заголовочном файле описываются все возможные типы токенов ,
+    то есть включающие в себя ключ. слова , операторы и общие литералы.
+    Также описывается сама структура токена , которая включает в себя тип токена ,
+    его содержимое - лексему , номер строки 
+    и столбца токена в исходном коде 
+    (важно будет в дальнейшем). 
+*/
+
+enum class tkType{
+    
+    // EOF & Unknown
+
+    TkEOF,
+    TkUnknown,
+
+    // Keywords
+
+        // Data Types
+
+    TkInt,
+    TkDouble,
+    TkReal,
+    TkBool,
+    TkString,
+    TkShort,
+    TkChar,
+    TkByte,
+    TkVoid,
+
+        // Language
+
+    TkReturn,
+    TkFnc,
+    TkConst,
+    TkNull,
+
+    // Operators and Punctuation
+
+    Declare,      // :=
+    Assign,       // =
+    Comma,        // ,
+    Equal,        // ==
+    StrongEqual,  // ===
+    Plus,         // +
+    Minus,        // -
+    Divide,       // /
+    Star,         // *
+    Semicolon,    // ;
+    Colon,        // :
+
+};
+
+/* token struct     */
+/* структура токена */
+typedef struct {
+
+    tkType type{tkType::TkUnknown};     // type
+    std::string_view lexeme{};          // "lexeme"
+
+    size_t TkLine{0};                   // line of token in src
+    size_t TkColumn{0};                 // column of token in src
+           
+} tk;
