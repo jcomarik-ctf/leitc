@@ -1,6 +1,6 @@
 #pragma once
 
-
+#include <cstddef>
 #include <string_view>
 
 /* 
@@ -60,16 +60,27 @@ enum class tkType{
     Semicolon,    // ;
     Colon,        // :
 
+    // literals
+
+    LitInt,
+    LitReal,
+    LitString,
+    LitChar,
+
+    TkTrue,
+    TkFalse,
+    
+
 };
 
 /* token struct     */
 /* структура токена */
-typedef struct {
+struct tk{
 
-    tkType type{tkType::TkUnknown};     // type
-    std::string_view lexeme{};          // "lexeme"
+    tkType type{tkType::TkUnknown};        // type
+    std::string_view lexeme{};             // "lexeme"
 
-    size_t TkLine{0};                   // line of token in src
-    size_t TkColumn{0};                 // column of token in src
+    std::size_t line{1};                   // line of token in src
+    std::size_t column{1};                 // column of token in src
            
-} tk;
+};
