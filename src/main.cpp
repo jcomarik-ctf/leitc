@@ -6,6 +6,8 @@
 
 #include <optional>
 
+#include "lex/lexer.hpp"
+
 /* class XCFILE translate the source-file into string for lexical analyzer */
 /* класс XCFILE преобразует исходник в строку для дальнейшего лекс. анализа */
 class XCFILE {
@@ -51,10 +53,16 @@ int main()
     const auto SRC = f.FTSTR();
     if(!SRC) {
         std::cerr << "file \"" << fname << "\" not exist\n";
+        return 1;
     }
 
-    
-    
+    lex lexer(*SRC);
+    std::vector<tk> tkns = lexer.analyzer();
+
+    for (const auto& t : tkns)
+    {
+        std::cout << static_cast<int>(t.type) << " '" << t.lexeme << "' " << t.line << ':' << t.column << '\n';
+    }
 
 
     return 0;

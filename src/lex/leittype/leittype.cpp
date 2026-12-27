@@ -17,5 +17,5 @@ bool leitpunct(const unsigned char c)
 
 bool leitwords(const unsigned char c)
 {
-    return ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) || c == '_';
+    return ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) || c == '_' || leitdigit(c);
 }

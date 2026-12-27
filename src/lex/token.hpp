@@ -45,12 +45,19 @@ enum class tkType{
     TkFnc,
     TkConst,
     TkNull,
+    TkImport,
+    TkUse,
+
+    // Identifier
+
+    TkIdentifier,
 
     // Operators and Punctuation
 
     Declare,      // :=
     Assign,       // =
     Comma,        // ,
+    Dot,          // .
     Equal,        // ==
     StrongEqual,  // ===
     Plus,         // +
@@ -59,6 +66,14 @@ enum class tkType{
     Star,         // *
     Semicolon,    // ;
     Colon,        // :
+    OpenRound,    // (
+    CloseRound,   // )
+    OpenBrace,    // {
+    CloseBrace,   // }
+    OpenSquare,   // [
+    CloseSquare,  // ]
+    Quotes,       // "
+
 
     // literals
 
