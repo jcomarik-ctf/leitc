@@ -23,6 +23,7 @@ enum class tkType{
     // EOF & Unknown
 
     TkEOF,
+    TkTOE,
     TkUnknown,
 
     // Keywords

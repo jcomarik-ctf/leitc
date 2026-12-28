@@ -118,7 +118,6 @@ std::vector<tk> lex::analyzer()
 
             std::string_view lexeme = source.substr(startPosition , (pos - startPosition));
             tokens.push_back({tkType::LitInt , lexeme , line , startColumn});
-
             
         } 
         else if(leitwords(c))
@@ -206,6 +205,7 @@ std::vector<tk> lex::analyzer()
         }
     }
 
+    tokens.push_back({tkType::TkTOE , "END" , line , column});
 
     return tokens;
 }
