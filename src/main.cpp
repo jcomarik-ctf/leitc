@@ -17,7 +17,7 @@ private:
 public:
 
     /* constructor by default */
-    /* конструктор по умолчанию */
+    /* базовый конструктор */
     explicit XCFILE(const std::string& name)
         : FNAME(name) {}
 

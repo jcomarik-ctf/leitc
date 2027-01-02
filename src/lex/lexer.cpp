@@ -56,7 +56,7 @@ static const std::unordered_map<std::string_view , tkType> punctuation{
     {"}" ,      tkType::CloseBrace},
     {"[" ,      tkType::OpenSquare},
     {"]" ,      tkType::CloseSquare},
-    {"\"",     tkType::Quotes},
+    {"\"",      tkType::Quotes},
 };
 
 lex::lex(const std::string_view src)
